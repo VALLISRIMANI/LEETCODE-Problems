@@ -2,7 +2,7 @@
 WITH FilteredData AS (
     SELECT 
         product_id,
-        year AS first_year,
+        year,
         quantity,
         price,
         RANK() OVER(
@@ -14,7 +14,7 @@ WITH FilteredData AS (
 
 SELECT 
     product_id, 
-    first_year, 
+    year AS first_year, 
     quantity,
     price
 FROM FilteredData
