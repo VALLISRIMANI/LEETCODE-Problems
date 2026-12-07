@@ -1,5 +1,4 @@
 # Write your MySQL query statement below
-
 WITH investments AS (
     SELECT tiv_2016, 
         COUNT(*) OVER (
