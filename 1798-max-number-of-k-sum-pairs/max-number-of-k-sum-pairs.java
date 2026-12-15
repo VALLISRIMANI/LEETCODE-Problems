@@ -1,19 +1,19 @@
 class Solution {
     public int maxOperations(int[] nums, int k) {
         int operations = 0;
+        Map<Integer, Integer> map = new HashMap<>();
 
-        Arrays.sort(nums);
-        int left = 0, right = nums.length - 1;
-        
-        while (left < right) {
-            if (nums[left] + nums[right] == k) {
+        for (int num : nums) {
+            int needed = k - num;
+            if (map.containsKey(needed)) {
                 operations++;
-                left++;
-                right--;
-            } else if (nums[left] + nums[right] < k) {
-                left++;
+                map.put(needed, map.get(needed) - 1);
+
+                if (map.get(needed) == 0) {
+                    map.remove(needed);
+                }
             } else {
-                right--;
+                map.put(num, map.getOrDefault(num, 0) + 1);
             }
         }
 
